@@ -1,0 +1,15 @@
+stages:
+  - mirror
+
+mirror_to_github:
+  stage: mirror
+  image: alpine:latest
+  only:
+    - main
+  before_script:
+    - apk add --no-cache git openssh
+    - git config --global user.email "ci@gitlab.com"
+    - git config --global user.name "GitLab CI"
+  script:
+    - git remote add github https://$GITHUB_USER:$GITHUB_TOKEN@github.com/merpso/packer-image-factory.git
+    - git push --force --tags github main

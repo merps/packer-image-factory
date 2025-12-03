@@ -1,0 +1,17 @@
+# CODEOWNERS
+# This file defines individuals or teams that are responsible for code in this repository.
+#
+# Syntax:
+#   <pattern>  <owner>
+#
+# Owners can be GitLab usernames or groups, for example:
+#   @org/platform-team
+
+# Default owners for everything
+*       @org/platform-team
+
+# Example: infra ownership
+/infra/ @org/infra-team
+
+# Example: application ownership
+/src/   @org/app-team
