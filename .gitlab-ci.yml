@@ -7,7 +7,7 @@ mirror_to_github:
   only:
     - main
   before_script:
-    - apt add --no-cache git openssh
+    - apt add git openssh
     - git config --global user.email "ci@gitlab.com"
     - git config --global user.name "GitLab CI"
   script:
