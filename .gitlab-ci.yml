@@ -10,5 +10,12 @@ mirror_to_github:
     - git config --global user.name "GitLab CI"
     - git remote remove github
   script:
+    # Add GitHub remote using CI variables
     - git remote add github https://$GITHUB_USER:$GITHUB_TOKEN@github.com/merps/packer-image-factory.git
-    - git push --force --tags github main
+    
+    # Create local branch pointing at the current HEAD (fixes detached HEAD)
+    - git checkout -B main
+
+    # Push to GitHub
+    - git push --force github main
+    - git push --tags github
