@@ -15,6 +15,9 @@ mirror_to_github:
     - git config --global user.email "ci@gitlab.com"
     - git config --global user.name "GitLab CI"
 
+    # Clearing remote
+    - git remote remove github 2>/dev/null || true
+    
     # Ensure all branches & tags available
     - git fetch --all --tags
   
@@ -22,7 +25,6 @@ mirror_to_github:
     - git checkout -B main
 
     # Add GitHub remote (PAT auth)
-    - git remote remove github 2>/dev/null || true
     - git remote add github "https://${GITHUB_USER}:${GITHUB_TOKEN}@${MIRROR_URL}"
 
   script:
