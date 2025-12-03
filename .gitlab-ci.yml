@@ -1,21 +1,36 @@
 stages:
   - mirror
 
+variables:
+  GIT_STRATEGY: fetch
+  GIT_DEPTH: "0"
+
 mirror_to_github:
   stage: mirror
+  tags:
+    - gl-runners
   only:
     - main
   before_script:
     - git config --global user.email "ci@gitlab.com"
     - git config --global user.name "GitLab CI"
-    - git remote remove github
-  script:
-    # Add GitHub remote using CI variables
-    - git remote add github https://$GITHUB_USER:$GITHUB_TOKEN@github.com/merps/packer-image-factory.git
-    
-    # Create local branch pointing at the current HEAD (fixes detached HEAD)
+
+    # Ensure all branches & tags available
+    - git fetch --all --tags
+  
+    # Convert detached HEAD → local main branch
     - git checkout -B main
 
-    # Push to GitHub
+    # Add GitHub remote (PAT auth)
+    - git remote remove github 2>/dev/null || true
+    - git remote add github "https://${GITHUB_USER}:${GITHUB_TOKEN}@${MIRROR_URL}"
+
+  script:
+    # Mirror the branch
     - git push --force github main
+
+    # Mirror tags
     - git push --tags github
+
+  after_script:
+    - echo "Mirroring completed successfully."
